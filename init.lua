@@ -202,6 +202,18 @@ vim.keymap.set('n', '<leader>ts', function()
   vim.notify('Spell check ' .. (vim.wo.spell and 'on' or 'off'))
 end, { desc = '[T]oggle [S]pell check' })
 
+-- Toggle automatic hard-wrapping at 'textwidth' while typing (the "t" flag
+-- of 'formatoptions'), for the current buffer only.
+vim.keymap.set('n', '<leader>tw', function()
+  local on = vim.bo.formatoptions:find 't' ~= nil
+  if on then
+    vim.opt_local.formatoptions:remove 't'
+  else
+    vim.opt_local.formatoptions:append 't'
+  end
+  vim.notify('Auto-wrap ' .. (on and 'off' or 'on'))
+end, { desc = '[T]oggle auto-[W]rap' })
+
 
 -- vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#ffffff', bg = '#5a0000' })
 -- vim.api.nvim_set_hl(0, 'DiagnosticUnderlineError', { bg = '#3d0000', undercurl = true, sp = '#ff0000' })
