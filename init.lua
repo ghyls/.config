@@ -237,6 +237,7 @@ vim.keymap.set('i', 'jk', '<Esc>')
 -- on every markdown buffer with a fenced code block. See the module for
 -- details and upstream issue links.
 require('custom.treesitter_compat').apply()
+require 'custom.git_diff'
 
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
