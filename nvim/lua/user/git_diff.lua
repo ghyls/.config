@@ -7,8 +7,8 @@
 
 vim.api.nvim_create_user_command('GitDiff', function(opts)
   local args = opts.args ~= '' and opts.args or 'HEAD~1'
-  args = args:gsub('%%', vim.fn.shellescape(vim.fn.expand('%')))
-  local root = vim.fn.systemlist('git -C ' .. vim.fn.shellescape(vim.fn.expand('%:p:h')) .. ' rev-parse --show-toplevel')[1]
+  args = args:gsub('%%', vim.fn.shellescape(vim.fn.expand '%'))
+  local root = vim.fn.systemlist('git -C ' .. vim.fn.shellescape(vim.fn.expand '%:p:h') .. ' rev-parse --show-toplevel')[1]
   if vim.v.shell_error ~= 0 then
     vim.notify('GitDiff: not in a git repository', vim.log.levels.ERROR)
     return
@@ -91,13 +91,17 @@ patch_virt_wrap = function()
       cur_win = winid
       local ok, res = pcall(orig_on_win, winid, ...)
       cur_win = nil
-      if not ok then error(res) end
+      if not ok then
+        error(res)
+      end
       return res
     end
 
     local function chunks_width(chunks)
       local w = 0
-      for _, c in ipairs(chunks) do w = w + fn.strdisplaywidth(c[1]) end
+      for _, c in ipairs(chunks) do
+        w = w + fn.strdisplaywidth(c[1])
+      end
       return w
     end
 
@@ -113,7 +117,9 @@ patch_virt_wrap = function()
         end
       end
       local pad_hl = #body > 0 and body[#body][2] or 'Normal'
-      while #cells > 0 and cells[#cells][1] == ' ' do cells[#cells] = nil end
+      while #cells > 0 and cells[#cells][1] == ' ' do
+        cells[#cells] = nil
+      end
 
       local rows, start = {}, 1
       while start <= #cells do
@@ -121,9 +127,13 @@ patch_virt_wrap = function()
         while stop + 1 <= #cells and w + cells[stop + 1][3] <= avail do
           stop = stop + 1
           w = w + cells[stop][3]
-          if cells[stop][1] == ' ' then last_space = stop end
+          if cells[stop][1] == ' ' then
+            last_space = stop
+          end
         end
-        if stop < start then stop = start end -- a single over-wide char
+        if stop < start then
+          stop = start
+        end -- a single over-wide char
         if linebreak and stop < #cells and last_space and last_space > start then
           stop = last_space
         end
@@ -131,14 +141,22 @@ patch_virt_wrap = function()
         for i = start, stop do
           local c = cells[i]
           local prev = row[#row]
-          if prev and prev[2] == c[2] then prev[1] = prev[1] .. c[1] else row[#row + 1] = { c[1], c[2] } end
+          if prev and prev[2] == c[2] then
+            prev[1] = prev[1] .. c[1]
+          else
+            row[#row + 1] = { c[1], c[2] }
+          end
           rw = rw + c[3]
         end
-        if rw < avail then row[#row + 1] = { string.rep(' ', avail - rw), pad_hl } end
+        if rw < avail then
+          row[#row + 1] = { string.rep(' ', avail - rw), pad_hl }
+        end
         rows[#rows + 1] = row
         start = stop + 1
       end
-      if #rows == 0 then rows[1] = { { string.rep(' ', avail), pad_hl } } end
+      if #rows == 0 then
+        rows[1] = { { string.rep(' ', avail), pad_hl } }
+      end
       return rows
     end
 
@@ -146,10 +164,14 @@ patch_virt_wrap = function()
     Virt.render = function(lines, opts)
       opts = opts or {}
       local win = (cur_win and api.nvim_win_is_valid(cur_win)) and cur_win or api.nvim_get_current_win()
-      if not vim.wo[win].wrap then return orig_render(lines, opts) end
+      if not vim.wo[win].wrap then
+        return orig_render(lines, opts)
+      end
       local info = fn.getwininfo(win)[1]
       local avail = api.nvim_win_get_width(win) - (info and info.textoff or 0)
-      if avail < 10 then return orig_render(lines, opts) end
+      if avail < 10 then
+        return orig_render(lines, opts)
+      end
 
       local bodies = orig_render(lines, vim.tbl_extend('force', opts, { prefix = false }))
       local out = {}

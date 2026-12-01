@@ -113,7 +113,7 @@ end
 ---"gw" was given a motion or invoked over a visual selection.
 function M.gw_keys()
   saved_cursor = vim.api.nvim_win_get_cursor(0)
-  vim.o.operatorfunc = "v:lua.require'custom.markdown_format'.gw_operator"
+  vim.o.operatorfunc = "v:lua.require'user.markdown_format'.gw_operator"
   return 'g@'
 end
 
