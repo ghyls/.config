@@ -1,0 +1,6 @@
+# Only track what is listed here; ~/.config is full of app state and secrets.
+/*
+!/.gitignore
+!/.gitmodules
+!/nvim/
+!/tmux/
